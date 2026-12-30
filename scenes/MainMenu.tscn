@@ -1,0 +1,726 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://assets/ui/corporate_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_titlebar"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 1)
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rail"]
+bg_color = Color(0.0784314, 0.0784314, 0.0784314, 1)
+border_width_right = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+content_margin_left = 4.0
+content_margin_top = 10.0
+content_margin_right = 4.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_channels"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 1)
+border_width_right = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+content_margin_left = 12.0
+content_margin_top = 14.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chat_header"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 1)
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+bg_color = Color(0.180392, 0.180392, 0.180392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.24, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_invite_card"]
+bg_color = Color(0.231373, 0.239216, 0.419608, 0.42)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.356863, 0.372549, 0.780392, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_boss"]
+bg_color = Color(0.86, 0.22, 0.24, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_hr"]
+bg_color = Color(0.12, 0.56, 0.58, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_user"]
+bg_color = Color(0.356863, 0.372549, 0.780392, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="CanvasBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141176, 0.141176, 0.141176, 1)
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="RootVBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_titlebar")
+
+[node name="HBox" type="HBoxContainer" parent="RootVBox/TitleBar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BrandRow" type="HBoxContainer" parent="RootVBox/TitleBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TeamsIcon" type="PanelContainer" parent="RootVBox/TitleBar/HBox/BrandRow"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_user")
+
+[node name="Lbl" type="Label" parent="RootVBox/TitleBar/HBox/BrandRow/TeamsIcon"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "CT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AppTitle" type="Label" parent="RootVBox/TitleBar/HBox/BrandRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.97, 1)
+theme_override_font_sizes/font_size = 14
+text = "Microsoft ChairTeams"
+
+[node name="UserStatusRow" type="HBoxContainer" parent="RootVBox/TitleBar/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StatusDot" type="Label" parent="RootVBox/TitleBar/HBox/UserStatusRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.133333, 0.772549, 0.368627, 1)
+theme_override_font_sizes/font_size = 12
+text = "● Available"
+
+[node name="UserAvatar" type="PanelContainer" parent="RootVBox/TitleBar/HBox/UserStatusRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_user")
+
+[node name="InitialsLabel" type="Label" parent="RootVBox/TitleBar/HBox/UserStatusRow/UserAvatar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "HE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BodyHBox" type="HBoxContainer" parent="RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="SidebarRail" type="PanelContainer" parent="RootVBox/BodyHBox"]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rail")
+
+[node name="RailVBox" type="VBoxContainer" parent="RootVBox/BodyHBox/SidebarRail"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChatRow" type="HBoxContainer" parent="RootVBox/BodyHBox/SidebarRail/RailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ChatIndicator" type="ColorRect" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/ChatRow"]
+custom_minimum_size = Vector2(3, 48)
+layout_mode = 2
+color = Color(0.356863, 0.372549, 0.780392, 1)
+
+[node name="ChatBtn" type="Button" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/ChatRow"]
+custom_minimum_size = Vector2(54, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "💬
+Chat"
+
+[node name="TeamsRow" type="HBoxContainer" parent="RootVBox/BodyHBox/SidebarRail/RailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TeamsIndicator" type="ColorRect" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/TeamsRow"]
+custom_minimum_size = Vector2(3, 48)
+layout_mode = 2
+color = Color(0.356863, 0.372549, 0.780392, 0)
+
+[node name="TeamsBtn" type="Button" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/TeamsRow"]
+custom_minimum_size = Vector2(54, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "👥
+Teams"
+
+[node name="KpiRow" type="HBoxContainer" parent="RootVBox/BodyHBox/SidebarRail/RailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="KpiIndicator" type="ColorRect" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/KpiRow"]
+custom_minimum_size = Vector2(3, 48)
+layout_mode = 2
+color = Color(0.356863, 0.372549, 0.780392, 0)
+
+[node name="KpiBtn" type="Button" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/KpiRow"]
+custom_minimum_size = Vector2(54, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "📊
+KPI"
+
+[node name="SettingsRow" type="HBoxContainer" parent="RootVBox/BodyHBox/SidebarRail/RailVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SettingsIndicator" type="ColorRect" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/SettingsRow"]
+custom_minimum_size = Vector2(3, 48)
+layout_mode = 2
+color = Color(0.356863, 0.372549, 0.780392, 0)
+
+[node name="SettingsBtn" type="Button" parent="RootVBox/BodyHBox/SidebarRail/RailVBox/SettingsRow"]
+custom_minimum_size = Vector2(54, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "⚙
+Audio"
+
+[node name="Spacer" type="Control" parent="RootVBox/BodyHBox/SidebarRail/RailVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeaveBtn" type="Button" parent="RootVBox/BodyHBox/SidebarRail/RailVBox"]
+custom_minimum_size = Vector2(54, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "🚪
+Leave"
+
+[node name="ChannelsPanel" type="PanelContainer" parent="RootVBox/BodyHBox"]
+custom_minimum_size = Vector2(216, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_channels")
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/BodyHBox/ChannelsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TeamHeader" type="Label" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "CHAIR RUSH"
+
+[node name="Sep1" type="HSeparator" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+layout_mode = 2
+
+[node name="FloorHeader" type="Label" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 11
+text = "OFFICE FLOOR"
+
+[node name="Stage1Button" type="Button" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "1: Corporate HQ"
+alignment = 0
+
+[node name="Stage2Button" type="Button" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "2: 90s IT Floor"
+alignment = 0
+
+[node name="Stage3Button" type="Button" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "3: Liminal Archive"
+alignment = 0
+
+[node name="StageDescLabel" type="Label" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 11
+text = "Modern Connected Cubicles & Slippery Floors"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ControlsHint" type="Label" parent="RootVBox/BodyHBox/ChannelsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.55, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "A/D Steer • W Boost
+Space/Shift Drift • R Restart"
+autowrap_mode = 3
+
+[node name="MainCanvas" type="VBoxContainer" parent="RootVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="ChannelHeader" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_chat_header")
+
+[node name="HBox" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/ChannelHeader"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleVBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/ChannelHeader/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ChannelTitle" type="Label" parent="RootVBox/BodyHBox/MainCanvas/ChannelHeader/HBox/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 18
+text = "# Q4-Escape-Plan"
+
+[node name="FloorMetaLabel" type="Label" parent="RootVBox/BodyHBox/MainCanvas/ChannelHeader/HBox/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 12
+text = "STAGE 1: CORPORATE HQ"
+
+[node name="HeaderJoinButton" type="Button" parent="RootVBox/BodyHBox/MainCanvas/ChannelHeader/HBox"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "📹  JOIN MEETING (PLAY)"
+
+[node name="FeedMargin" type="MarginContainer" parent="RootVBox/BodyHBox/MainCanvas"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="ChatFeedView" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MsgBoss" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Avatar" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_boss")
+
+[node name="Lbl" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss/Avatar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "TB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bubble" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss/Bubble"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="MetaRow" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss/Bubble/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Sender" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss/Bubble/VBox/MetaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.56, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+text = "The Boss"
+
+[node name="Time" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss/Bubble/VBox/MetaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 11
+text = "11:42 AM"
+
+[node name="Text" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgBoss/Bubble/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "Quick sync in 2 mins. Do NOT leave your desk."
+
+[node name="MsgHR" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Avatar" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_hr")
+
+[node name="Lbl" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR/Avatar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "HR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bubble" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR/Bubble"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="MetaRow" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR/Bubble/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Sender" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR/Bubble/VBox/MetaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "HR"
+
+[node name="Time" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR/Bubble/VBox/MetaRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 11
+text = "11:43 AM"
+
+[node name="Text" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MsgHR/Bubble/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "Reminder: Office chairs are company property, not drift vehicles."
+
+[node name="MeetingInviteCard" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_invite_card")
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="InviteTitle" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "📅  CHAIR RUSH — MANDATORY STANDUP"
+
+[node name="LiveDot" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937255, 0.266667, 0.266667, 1)
+theme_override_font_sizes/font_size = 12
+text = "● LIVE"
+
+[node name="Sep" type="HSeparator" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox"]
+layout_mode = 2
+
+[node name="InfoGrid" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LoadoutCol" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/InfoGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Tag" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/InfoGrid/LoadoutCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.96, 1)
+theme_override_font_sizes/font_size = 11
+text = "SELECTED ATTENDEE & CHAIR"
+
+[node name="ComboLabel" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/InfoGrid/LoadoutCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Hardworking Employee  //  Office Chair"
+
+[node name="KpiCol" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/InfoGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Tag" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/InfoGrid/KpiCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.96, 1)
+theme_override_font_sizes/font_size = 11
+text = "PERSONAL BEST"
+
+[node name="BestScoreLabel" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/InfoGrid/KpiCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "0 m  //  0 PTS"
+
+[node name="Spacer" type="Control" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/ActionRow"]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "📹  JOIN NOW (PLAY)"
+
+[node name="GarageButton" type="Button" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/ChatFeedView/MeetingInviteCard/VBox/ActionRow"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "👥  CHANGE ATTENDEE (GARAGE)"
+
+[node name="KpiSummaryView" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "📊  PERSONAL BEST KPI SCORES"
+
+[node name="Sep" type="HSeparator" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox"]
+layout_mode = 2
+
+[node name="StageScoresGrid" type="GridContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="S1Name" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox/StageScoresGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.87, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "Stage 1 — Corporate HQ"
+
+[node name="S1Val" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox/StageScoresGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0 PTS"
+
+[node name="S2Name" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox/StageScoresGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.87, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "Stage 2 — 90s IT Floor"
+
+[node name="S2Val" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox/StageScoresGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0 PTS"
+
+[node name="S3Name" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox/StageScoresGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.87, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "Stage 3 — Liminal Archive"
+
+[node name="S3Val" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox/StageScoresGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "0 PTS"
+
+[node name="KpiLoadoutLabel" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.72, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "Current Loadout: Hardworking Employee // Office Chair"
+
+[node name="Spacer" type="Control" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackToChatBtn" type="Button" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/KpiSummaryView/VBox"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 14
+text = "←  Return to Chat"
+
+[node name="SettingsView" type="PanelContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="VBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚙  AUDIO SETTINGS"
+
+[node name="Sep" type="HSeparator" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox"]
+layout_mode = 2
+
+[node name="BgmRow" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelVBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/BgmRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/BgmRow/LabelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "🎵  Main Sound Theme (Music)"
+
+[node name="Sub" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/BgmRow/LabelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 12
+text = "Toggle background music theme ON or OFF"
+
+[node name="BgmToggleBtn" type="Button" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/BgmRow"]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "MUSIC: ON"
+
+[node name="SfxRow" type="HBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelVBox" type="VBoxContainer" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/SfxRow/LabelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "🔊  Sound Effects (SFX)"
+
+[node name="Sub" type="Label" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/SfxRow/LabelVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 12
+text = "Toggle wheels, drift sparks, jumps & crash SFX"
+
+[node name="SfxToggleBtn" type="Button" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox/SfxRow"]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "SFX: ON"
+
+[node name="Spacer" type="Control" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackFromSettingsBtn" type="Button" parent="RootVBox/BodyHBox/MainCanvas/FeedMargin/SettingsView/VBox"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 14
+text = "←  Return to Chat"

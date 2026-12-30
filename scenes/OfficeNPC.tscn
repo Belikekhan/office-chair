@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/office_npc.gd" id="1_npc"]
+[ext_resource type="Material" path="res://materials/dress_shirt.tres" id="2_shirt"]
+[ext_resource type="Material" path="res://materials/formal_trousers.tres" id="3_trousers"]
+[ext_resource type="Material" path="res://materials/dress_shoe.tres" id="4_shoe"]
+[ext_resource type="Material" path="res://materials/necktie_dark.tres" id="5_tie"]
+[ext_resource type="Material" path="res://materials/skin_tone.tres" id="6_skin"]
+[ext_resource type="Material" path="res://materials/exec_leather.tres" id="7_hair"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pelvis"]
+size = Vector3(0.32, 0.13, 0.22)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_thigh"]
+radius = 0.068
+height = 0.38
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_shin"]
+radius = 0.056
+height = 0.38
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoe"]
+size = Vector3(0.095, 0.065, 0.2)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_leg_stand"]
+radius = 0.065
+height = 0.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_chest"]
+radius = 0.145
+height = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_tie"]
+size = Vector3(0.052, 0.28, 0.022)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+top_radius = 0.05
+bottom_radius = 0.055
+height = 0.09
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.11
+height = 0.23
+
+[sub_resource type="SphereMesh" id="SphereMesh_hair"]
+radius = 0.116
+height = 0.14
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
+radius = 0.048
+height = 0.26
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_forearm"]
+radius = 0.04
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_hand"]
+radius = 0.042
+height = 0.084
+
+[node name="OfficeNPC" type="Node3D"]
+script = ExtResource("1_npc")
+
+[node name="BodyRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+
+[node name="Pelvis" type="MeshInstance3D" parent="BodyRoot"]
+mesh = SubResource("BoxMesh_pelvis")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="LegsSeated" type="Node3D" parent="BodyRoot"]
+
+[node name="ThighL" type="MeshInstance3D" parent="BodyRoot/LegsSeated"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.095, 0, -0.17)
+mesh = SubResource("CapsuleMesh_thigh")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="ThighR" type="MeshInstance3D" parent="BodyRoot/LegsSeated"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.095, 0, -0.17)
+mesh = SubResource("CapsuleMesh_thigh")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="ShinL" type="MeshInstance3D" parent="BodyRoot/LegsSeated"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, -0.22, -0.34)
+mesh = SubResource("CapsuleMesh_shin")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="ShinR" type="MeshInstance3D" parent="BodyRoot/LegsSeated"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, -0.22, -0.34)
+mesh = SubResource("CapsuleMesh_shin")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="ShoeL" type="MeshInstance3D" parent="BodyRoot/LegsSeated"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, -0.44, -0.39)
+mesh = SubResource("BoxMesh_shoe")
+surface_material_override/0 = ExtResource("4_shoe")
+
+[node name="ShoeR" type="MeshInstance3D" parent="BodyRoot/LegsSeated"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, -0.44, -0.39)
+mesh = SubResource("BoxMesh_shoe")
+surface_material_override/0 = ExtResource("4_shoe")
+
+[node name="LegsStanding" type="Node3D" parent="BodyRoot"]
+visible = false
+
+[node name="LegL" type="MeshInstance3D" parent="BodyRoot/LegsStanding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, -0.42, 0)
+mesh = SubResource("CapsuleMesh_leg_stand")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="LegR" type="MeshInstance3D" parent="BodyRoot/LegsStanding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, -0.42, 0)
+mesh = SubResource("CapsuleMesh_leg_stand")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="ShoeL" type="MeshInstance3D" parent="BodyRoot/LegsStanding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, -0.84, -0.05)
+mesh = SubResource("BoxMesh_shoe")
+surface_material_override/0 = ExtResource("4_shoe")
+
+[node name="ShoeR" type="MeshInstance3D" parent="BodyRoot/LegsStanding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, -0.84, -0.05)
+mesh = SubResource("BoxMesh_shoe")
+surface_material_override/0 = ExtResource("4_shoe")
+
+[node name="TorsoPivot" type="Node3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+
+[node name="Chest" type="MeshInstance3D" parent="BodyRoot/TorsoPivot"]
+transform = Transform3D(1.14, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 0.22, 0)
+mesh = SubResource("CapsuleMesh_chest")
+surface_material_override/0 = ExtResource("2_shirt")
+
+[node name="Tie" type="MeshInstance3D" parent="BodyRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.115)
+mesh = SubResource("BoxMesh_tie")
+surface_material_override/0 = ExtResource("5_tie")
+
+[node name="HeadPivot" type="Node3D" parent="BodyRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+
+[node name="Neck" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_neck")
+surface_material_override/0 = ExtResource("6_skin")
+
+[node name="Head" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("SphereMesh_head")
+surface_material_override/0 = ExtResource("6_skin")
+
+[node name="Hair" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.01)
+mesh = SubResource("SphereMesh_hair")
+surface_material_override/0 = ExtResource("7_hair")
+
+[node name="ArmLeftPivot" type="Node3D" parent="BodyRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.38, 0)
+
+[node name="UpperArmLeft" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/ArmLeftPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CapsuleMesh_arm")
+surface_material_override/0 = ExtResource("2_shirt")
+
+[node name="ForearmLeft" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/ArmLeftPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, -0.766044, 0, 0.766044, 0.642788, 0, -0.29, -0.09)
+mesh = SubResource("CapsuleMesh_forearm")
+surface_material_override/0 = ExtResource("6_skin")
+
+[node name="HandLeft" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/ArmLeftPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, -0.19)
+mesh = SubResource("SphereMesh_hand")
+surface_material_override/0 = ExtResource("6_skin")
+
+[node name="ArmRightPivot" type="Node3D" parent="BodyRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.38, 0)
+
+[node name="UpperArmRight" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/ArmRightPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CapsuleMesh_arm")
+surface_material_override/0 = ExtResource("2_shirt")
+
+[node name="ForearmRight" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/ArmRightPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, -0.766044, 0, 0.766044, 0.642788, 0, -0.29, -0.09)
+mesh = SubResource("CapsuleMesh_forearm")
+surface_material_override/0 = ExtResource("6_skin")
+
+[node name="HandRight" type="MeshInstance3D" parent="BodyRoot/TorsoPivot/ArmRightPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, -0.19)
+mesh = SubResource("SphereMesh_hand")
+surface_material_override/0 = ExtResource("6_skin")

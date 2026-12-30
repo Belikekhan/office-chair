@@ -1,0 +1,16 @@
+Lattice Office Sampler: licence for copies bought directly from Lattice Assets (for example on itch.io or Gumroad).
+Copies bought on a marketplace (Fab, ArtStation, CGTrader, the Unity Asset Store and others) are covered by that
+marketplace's standard licence instead.
+
+You may:
+- use the assets in any number of commercial or non-commercial projects: games, apps, films, renders, videos,
+  VR/AR and architectural visualisation;
+- modify, recolour, combine and convert them.
+
+You may not:
+- resell, share or redistribute the asset files themselves, modified or not, on their own or inside an asset pack,
+  template or library;
+- use the assets to train or fine-tune machine-learning models;
+- claim that you made the original assets.
+
+The assets are provided as is, without warranty of any kind.

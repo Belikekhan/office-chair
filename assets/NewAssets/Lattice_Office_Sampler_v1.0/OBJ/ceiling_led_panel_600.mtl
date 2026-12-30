@@ -1,0 +1,22 @@
+newmtl M_Metal_White
+Kd 1.0000 1.0000 1.0000
+Ks 0.04 0.04 0.04
+Ns 0.0
+d 1.000
+illum 2
+Pr 1.000
+Pm 1.000
+Ke 0.000 0.000 0.000
+map_Kd ../Textures/plastic_matte_color_white.png
+norm ../Textures/plastic_matte_normal_gl.png
+map_Bump ../Textures/plastic_matte_normal_gl.png
+
+newmtl M_Light_Diffuser
+Kd 0.9569 0.9647 0.9726
+Ks 0.04 0.04 0.04
+Ns 250.0
+d 1.000
+illum 2
+Pr 0.500
+Pm 0.000
+Ke 1.000 0.980 0.940

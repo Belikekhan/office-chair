@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mystery_power_up.gd" id="1_mpu"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_col"]
+radius = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cube"]
+transparency = 1
+albedo_color = Color(0.14, 0.72, 0.98, 0.86)
+metallic = 0.25
+roughness = 0.12
+emission_enabled = true
+emission = Color(0.18, 0.78, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+size = Vector3(0.58, 0.58, 0.58)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orb"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.32, 0.88, 1, 0.22)
+
+[sub_resource type="SphereMesh" id="SphereMesh_orb"]
+radius = 0.54
+height = 1.08
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_halo"]
+albedo_color = Color(1, 0.78, 0.18, 1)
+metallic = 0.7
+roughness = 0.2
+emission_enabled = true
+emission = Color(1, 0.72, 0.14, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_halo"]
+inner_radius = 0.56
+outer_radius = 0.63
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_burst"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 4.2
+initial_velocity_max = 8.4
+gravity = Vector3(0, -4, 0)
+scale_min = 0.6
+scale_max = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+shading_mode = 0
+billboard_mode = 3
+albedo_color = Color(0.45, 0.94, 1, 0.95)
+
+[sub_resource type="QuadMesh" id="QuadMesh_burst"]
+material = SubResource("StandardMaterial3D_spark")
+size = Vector2(0.16, 0.16)
+
+[node name="MysteryPowerUp" type="Area3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_mpu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_col")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="MysteryCube" type="MeshInstance3D" parent="Visual"]
+mesh = SubResource("BoxMesh_cube")
+surface_material_override/0 = SubResource("StandardMaterial3D_cube")
+
+[node name="QFront" type="Label3D" parent="Visual/MysteryCube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.305)
+pixel_size = 0.008
+modulate = Color(1, 0.92, 0.25, 1)
+outline_modulate = Color(0.05, 0.12, 0.22, 1)
+text = "?"
+font_size = 64
+outline_size = 10
+
+[node name="QBack" type="Label3D" parent="Visual/MysteryCube"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -0.305)
+pixel_size = 0.008
+modulate = Color(1, 0.92, 0.25, 1)
+outline_modulate = Color(0.05, 0.12, 0.22, 1)
+text = "?"
+font_size = 64
+outline_size = 10
+
+[node name="QLeft" type="Label3D" parent="Visual/MysteryCube"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.305, 0, 0)
+pixel_size = 0.008
+modulate = Color(1, 0.92, 0.25, 1)
+outline_modulate = Color(0.05, 0.12, 0.22, 1)
+text = "?"
+font_size = 64
+outline_size = 10
+
+[node name="QRight" type="Label3D" parent="Visual/MysteryCube"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.305, 0, 0)
+pixel_size = 0.008
+modulate = Color(1, 0.92, 0.25, 1)
+outline_modulate = Color(0.05, 0.12, 0.22, 1)
+text = "?"
+font_size = 64
+outline_size = 10
+
+[node name="GlowOrb" type="MeshInstance3D" parent="Visual"]
+mesh = SubResource("SphereMesh_orb")
+surface_material_override/0 = SubResource("StandardMaterial3D_orb")
+
+[node name="HaloRing" type="MeshInstance3D" parent="Visual"]
+mesh = SubResource("TorusMesh_halo")
+surface_material_override/0 = SubResource("StandardMaterial3D_halo")
+
+[node name="AuraLight" type="OmniLight3D" parent="."]
+light_color = Color(0.32, 0.86, 1, 1)
+light_energy = 2.2
+omni_range = 4.6
+omni_attenuation = 1.4
+
+[node name="CollectBurst" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 26
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_burst")
+draw_pass_1 = SubResource("QuadMesh_burst")

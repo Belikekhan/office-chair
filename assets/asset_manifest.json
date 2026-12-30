@@ -1,0 +1,84 @@
+{
+  "textures": {
+    "floor": {
+      "id": "old_mosaic_floor",
+      "diffuse": "res://assets/textures/floor/diffuse.jpg",
+      "normal": "res://assets/textures/floor/normal.jpg",
+      "roughness": "res://assets/textures/floor/roughness.jpg"
+    },
+    "cubicle": {
+      "id": "dirty_carpet",
+      "diffuse": "res://assets/textures/cubicle/diffuse.jpg",
+      "normal": "res://assets/textures/cubicle/normal.jpg",
+      "roughness": "res://assets/textures/cubicle/roughness.jpg"
+    },
+    "ceiling": {
+      "id": "white_stucco_02",
+      "diffuse": "res://assets/textures/ceiling/diffuse.jpg",
+      "normal": "res://assets/textures/ceiling/normal.jpg",
+      "roughness": "res://assets/textures/ceiling/roughness.jpg"
+    }
+  },
+  "hdri": {
+    "id": "poly_haven_studio",
+    "path": "res://assets/hdri/office_sky.hdr"
+  },
+  "polyhaven_models": {
+    "plant": {
+      "id": "planter_box_01",
+      "path": "res://assets/models/polyhaven/planter_box_01/planter_box_01_1k.gltf"
+    },
+    "chair": {
+      "id": "ArmChair_01",
+      "path": "res://assets/models/polyhaven/ArmChair_01/ArmChair_01_1k.gltf"
+    },
+    "table": {
+      "id": "coffee_table_round_01",
+      "path": "res://assets/models/polyhaven/coffee_table_round_01/coffee_table_round_01_1k.gltf"
+    },
+    "box": {
+      "id": "CheeseBox_01",
+      "path": "res://assets/models/polyhaven/CheeseBox_01/CheeseBox_01_1k.gltf"
+    },
+    "lamp": {
+      "id": "desk_lamp_arm_01",
+      "path": "res://assets/models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf"
+    },
+    "mug": {
+      "id": "anthurium_botany_01",
+      "path": "res://assets/models/polyhaven/anthurium_botany_01/anthurium_botany_01_1k.gltf"
+    }
+  },
+  "toxsam_models": {
+    "armchair": {
+      "name": "Arm_Chair",
+      "project": "pm-avatar-show",
+      "path": "res://assets/models/toxsam/arm_chair.glb"
+    },
+    "plant": {
+      "name": "Banana_Plant",
+      "project": "pm-avatar-show",
+      "path": "res://assets/models/toxsam/banana_plant.glb"
+    },
+    "mug": {
+      "name": "CoffeeMug",
+      "project": "pm-avatar-show",
+      "path": "res://assets/models/toxsam/coffeemug.glb"
+    },
+    "bin": {
+      "name": "Bin_01",
+      "project": "pm-ca-world",
+      "path": "res://assets/models/toxsam/bin_01.glb"
+    },
+    "bench": {
+      "name": "Bench_01",
+      "project": "pm-ca-world",
+      "path": "res://assets/models/toxsam/bench_01.glb"
+    },
+    "lamp": {
+      "name": "Lamp_Stand",
+      "project": "pm-avatar-show",
+      "path": "res://assets/models/toxsam/lamp_stand.glb"
+    }
+  }
+}

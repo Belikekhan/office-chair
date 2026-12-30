@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacle.gd" id="1_obs"]
+[ext_resource type="PackedScene" path="res://assets/models/multifunction-printer-3aa70b.glb" id="2_printer"]
+[ext_resource type="PackedScene" path="res://assets/models/filing-cabinet-f8a251.glb" id="3_cabinet"]
+[ext_resource type="PackedScene" path="res://assets/models/office-coffee-machine-9da5e6.glb" id="4_machine"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tall"]
+size = Vector3(1.5, 2.3, 0.9)
+
+[node name="ObstacleTall" type="Area3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_obs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_tall")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="MultifunctionPrinter" parent="Visual" instance=ExtResource("2_printer")]
+transform = Transform3D(1.45, 0, 0, 0, 1.85, 0, 0, 0, 1.25, -0.26, 0, 0)
+
+[node name="FilingCabinet" parent="Visual" instance=ExtResource("3_cabinet")]
+transform = Transform3D(1.15, 0, 0, 0, 1.9, 0, 0, 0, 1.15, 0.48, 0, 0)
+
+[node name="CoffeeMachine" parent="Visual" instance=ExtResource("4_machine")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0.48, 1.33, 0)

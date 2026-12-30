@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/coffee_cup.gd" id="1_cup"]
+[ext_resource type="PackedScene" path="res://assets/models/toxsam/coffeemug.glb" id="2_mug"]
+[ext_resource type="Material" path="res://materials/coffee_glow.tres" id="3_glow"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cup"]
+radius = 0.72
+
+[sub_resource type="TorusMesh" id="TorusMesh_halo"]
+inner_radius = 0.36
+outer_radius = 0.44
+
+[node name="CoffeeCup" type="Area3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_cup")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_cup")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="CoffeeMug" parent="Visual" instance=ExtResource("2_mug")]
+transform = Transform3D(4.2, 0, 0, 0, 4.2, 0, 0, 0, 4.2, 0, -0.16, 0)
+
+[node name="GlowHalo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("TorusMesh_halo")
+surface_material_override/0 = ExtResource("3_glow")

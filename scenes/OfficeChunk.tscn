@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/office_chunk.gd" id="1_chunk"]
+[ext_resource type="Material" path="res://materials/floor_tile.tres" id="2_floor"]
+[ext_resource type="Material" path="res://materials/lane_strip.tres" id="3_strip"]
+[ext_resource type="Material" path="res://materials/cubicle_wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://materials/ceiling_tile.tres" id="5_ceiling"]
+[ext_resource type="Material" path="res://materials/fluorescent_light.tres" id="6_light"]
+[ext_resource type="Material" path="res://materials/monitor_glow.tres" id="7_monitor"]
+[ext_resource type="PackedScene" path="res://assets/models/demountable-partition-run-cc608c.glb" id="8_part_solid"]
+[ext_resource type="PackedScene" path="res://assets/models/glazed-partition-system-2f150f.glb" id="9_part_glass"]
+[ext_resource type="PackedScene" path="res://assets/models/sit-stand-desk-3ff7b8.glb" id="10_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/desk-monitor-32cfce.glb" id="11_monitor"]
+[ext_resource type="PackedScene" path="res://assets/models/monitor-arm-609448.glb" id="12_mon_arm"]
+[ext_resource type="PackedScene" path="res://assets/models/filing-cabinet-f8a251.glb" id="13_cabinet"]
+[ext_resource type="PackedScene" path="res://assets/models/floor-houseplant-8fad17.glb" id="14_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/pendant-strip-light-a7006f.glb" id="15_pendant"]
+[ext_resource type="PackedScene" path="res://assets/models/overhead-service-spine-04edae.glb" id="16_spine"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(13.6, 0.2, 20.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_strip"]
+size = Vector3(0.08, 0.012, 20.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_outer_wall"]
+size = Vector3(0.3, 5.6, 20.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+size = Vector3(14.0, 0.2, 20.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_light_tube"]
+size = Vector3(3.8, 0.06, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_screen_glow"]
+size = Vector3(0.56, 0.29, 0.02)
+
+[node name="OfficeChunk" type="Node3D"]
+script = ExtResource("1_chunk")
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -10)
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = ExtResource("2_floor")
+
+[node name="LaneStripLeft" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.006, -10)
+mesh = SubResource("BoxMesh_strip")
+surface_material_override/0 = ExtResource("3_strip")
+
+[node name="LaneStripRight" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.006, -10)
+mesh = SubResource("BoxMesh_strip")
+surface_material_override/0 = ExtResource("3_strip")
+
+[node name="TrackBorderLeft" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 0.008, -10)
+mesh = SubResource("BoxMesh_strip")
+surface_material_override/0 = ExtResource("3_strip")
+
+[node name="TrackBorderRight" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 0.008, -10)
+mesh = SubResource("BoxMesh_strip")
+surface_material_override/0 = ExtResource("3_strip")
+
+[node name="OuterWallLeft" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 2.75, -10)
+mesh = SubResource("BoxMesh_outer_wall")
+surface_material_override/0 = ExtResource("4_wall")
+
+[node name="OuterWallRight" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 2.75, -10)
+mesh = SubResource("BoxMesh_outer_wall")
+surface_material_override/0 = ExtResource("4_wall")
+
+[node name="PartitionLeft1" parent="Geometry" instance=ExtResource("9_part_glass")]
+transform = Transform3D(0, 0, 1.2, 0, 0.65, 0, -4, 0, 0, -4.35, 0, -5)
+
+[node name="PartitionLeft2" parent="Geometry" instance=ExtResource("8_part_solid")]
+transform = Transform3D(0, 0, 1.2, 0, 0.65, 0, -4, 0, 0, -4.35, 0, -15)
+
+[node name="PartitionRight1" parent="Geometry" instance=ExtResource("8_part_solid")]
+transform = Transform3D(0, 0, -1.2, 0, 0.65, 0, 4, 0, 0, 4.35, 0, -5)
+
+[node name="PartitionRight2" parent="Geometry" instance=ExtResource("9_part_glass")]
+transform = Transform3D(0, 0, -1.2, 0, 0.65, 0, 4, 0, 0, 4.35, 0, -15)
+
+[node name="DeskLeft1" parent="Geometry" instance=ExtResource("10_desk")]
+transform = Transform3D(0, 0, 1.1, 0, 1.1, 0, -1.1, 0, 0, -5.45, 0, -5)
+
+[node name="MonitorLeft1" parent="Geometry" instance=ExtResource("11_monitor")]
+transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, -5.55, 0.79, -5)
+
+[node name="ScreenGlowLeft1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.47, 1.15, -5)
+mesh = SubResource("BoxMesh_screen_glow")
+surface_material_override/0 = ExtResource("7_monitor")
+
+[node name="DeskLeft2" parent="Geometry" instance=ExtResource("10_desk")]
+transform = Transform3D(0, 0, 1.1, 0, 1.1, 0, -1.1, 0, 0, -5.45, 0, -15)
+
+[node name="MonitorArmLeft2" parent="Geometry" instance=ExtResource("12_mon_arm")]
+transform = Transform3D(0, 0, 1.1, 0, 1.1, 0, -1.1, 0, 0, -5.55, 0.14, -15)
+
+[node name="ScreenGlowLeft2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.43, 1.18, -15)
+mesh = SubResource("BoxMesh_screen_glow")
+surface_material_override/0 = ExtResource("7_monitor")
+
+[node name="DeskRight1" parent="Geometry" instance=ExtResource("10_desk")]
+transform = Transform3D(0, 0, -1.1, 0, 1.1, 0, 1.1, 0, 0, 5.45, 0, -5)
+
+[node name="MonitorArmRight1" parent="Geometry" instance=ExtResource("12_mon_arm")]
+transform = Transform3D(0, 0, -1.1, 0, 1.1, 0, 1.1, 0, 0, 5.55, 0.14, -5)
+
+[node name="ScreenGlowRight1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.43, 1.18, -5)
+mesh = SubResource("BoxMesh_screen_glow")
+surface_material_override/0 = ExtResource("7_monitor")
+
+[node name="DeskRight2" parent="Geometry" instance=ExtResource("10_desk")]
+transform = Transform3D(0, 0, -1.1, 0, 1.1, 0, 1.1, 0, 0, 5.45, 0, -15)
+
+[node name="MonitorRight2" parent="Geometry" instance=ExtResource("11_monitor")]
+transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 5.55, 0.79, -15)
+
+[node name="ScreenGlowRight2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.47, 1.15, -15)
+mesh = SubResource("BoxMesh_screen_glow")
+surface_material_override/0 = ExtResource("7_monitor")
+
+[node name="CabinetLeft" parent="Geometry" instance=ExtResource("13_cabinet")]
+transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, -5.45, 0, -7.4)
+
+[node name="CabinetRight" parent="Geometry" instance=ExtResource("13_cabinet")]
+transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 5.45, 0, -12.6)
+
+[node name="PlantLeft" parent="Geometry" instance=ExtResource("14_plant")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -4.15, 0, -10)
+
+[node name="PlantRight" parent="Geometry" instance=ExtResource("14_plant")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 4.15, 0, -10)
+
+[node name="Ceiling" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, -10)
+mesh = SubResource("BoxMesh_ceiling")
+surface_material_override/0 = ExtResource("5_ceiling")
+
+[node name="PendantLight1" parent="Geometry" instance=ExtResource("15_pendant")]
+transform = Transform3D(2.2, 0, 0, 0, 1, 0, 0, 0, 1.3, 0, 2.5, -5)
+
+[node name="FluorescentGlow1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.86, -5)
+mesh = SubResource("BoxMesh_light_tube")
+surface_material_override/0 = ExtResource("6_light")
+
+[node name="CeilingPool1" type="OmniLight3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, -5)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.85
+omni_range = 10.5
+
+[node name="PendantLight2" parent="Geometry" instance=ExtResource("15_pendant")]
+transform = Transform3D(2.2, 0, 0, 0, 1, 0, 0, 0, 1.3, 0, 2.5, -15)
+
+[node name="FluorescentGlow2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.86, -15)
+mesh = SubResource("BoxMesh_light_tube")
+surface_material_override/0 = ExtResource("6_light")
+
+[node name="CeilingPool2" type="OmniLight3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, -15)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 0.85
+omni_range = 10.5
+
+[node name="CeilingSpineLeft" parent="Geometry" instance=ExtResource("16_spine")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -8.3, 0, 0, -3.45, 2.5, -5)
+
+[node name="CeilingSpineLeft2" parent="Geometry" instance=ExtResource("16_spine")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -8.3, 0, 0, -3.45, 2.5, -15)
+
+[node name="CeilingSpineRight" parent="Geometry" instance=ExtResource("16_spine")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 8.3, 0, 0, 3.45, 2.5, -5)
+
+[node name="CeilingSpineRight2" parent="Geometry" instance=ExtResource("16_spine")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 8.3, 0, 0, 3.45, 2.5, -15)
+
+[node name="SpawnRoot" type="Node3D" parent="."]

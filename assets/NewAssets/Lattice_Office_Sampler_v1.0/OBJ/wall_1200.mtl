@@ -1,0 +1,25 @@
+newmtl M_Paint_White
+Kd 1.0000 1.0000 1.0000
+Ks 0.04 0.04 0.04
+Ns 0.0
+d 1.000
+illum 2
+Pr 1.000
+Pm 1.000
+Ke 0.000 0.000 0.000
+map_Kd ../Textures/wall_paint_color_white.png
+norm ../Textures/wall_paint_normal_gl.png
+map_Bump ../Textures/wall_paint_normal_gl.png
+
+newmtl M_Plastic_Black
+Kd 1.0000 1.0000 1.0000
+Ks 0.04 0.04 0.04
+Ns 0.0
+d 1.000
+illum 2
+Pr 1.000
+Pm 1.000
+Ke 0.000 0.000 0.000
+map_Kd ../Textures/plastic_matte_color_charcoal.png
+norm ../Textures/plastic_matte_normal_gl.png
+map_Bump ../Textures/plastic_matte_normal_gl.png

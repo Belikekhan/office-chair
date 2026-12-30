@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacle.gd" id="1_obs"]
+[ext_resource type="PackedScene" path="res://assets/models/wet-floor-sign-d39967.glb" id="2_sign"]
+[ext_resource type="PackedScene" path="res://assets/models/cardboard-delivery-box-59cc68.glb" id="3_box"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_low"]
+size = Vector3(1.5, 0.88, 0.7)
+
+[node name="ObstacleLow" type="Area3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_obs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("BoxShape3D_low")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="WetFloorSign" parent="Visual" instance=ExtResource("2_sign")]
+transform = Transform3D(1.45, 0, 0, 0, 1.4, 0, 0, 0, 1.45, 0.44, 0, 0)
+
+[node name="BoxBottom" parent="Visual" instance=ExtResource("3_box")]
+transform = Transform3D(1.2, 0, 0, 0, 1.05, 0, 0, 0, 1.2, -0.34, 0, 0)
+
+[node name="BoxTop" parent="Visual" instance=ExtResource("3_box")]
+transform = Transform3D(1.02705, 0, 0.218307, 0, 0.98, 0, -0.218307, 0, 1.02705, -0.34, 0.45, 0)

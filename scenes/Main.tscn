@@ -1,0 +1,958 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/ChairRacer.tscn" id="2_racer"]
+[ext_resource type="Script" path="res://scripts/track_manager.gd" id="3_track"]
+[ext_resource type="PackedScene" path="res://scenes/OfficeRoom.tscn" id="4_room"]
+[ext_resource type="Script" path="res://scripts/racing_camera.gd" id="5_cam"]
+[ext_resource type="Texture2D" path="res://assets/hdri/office_sky.hdr" id="6_hdri"]
+[ext_resource type="Material" path="res://materials/speed_streak.tres" id="7_streak"]
+[ext_resource type="Theme" path="res://assets/ui/corporate_theme.tres" id="8_theme"]
+[ext_resource type="Material" path="res://materials/bw_grayscale.tres" id="9_bw"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_office"]
+panorama = ExtResource("6_hdri")
+
+[sub_resource type="Sky" id="Sky_office"]
+sky_material = SubResource("PanoramaSkyMaterial_office")
+
+[sub_resource type="Environment" id="Environment_office"]
+background_mode = 2
+sky = SubResource("Sky_office")
+ambient_light_source = 3
+ambient_light_energy = 0.16
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.94
+ssr_enabled = true
+ssr_max_steps = 48
+ssr_fade_in = 0.12
+ssao_enabled = true
+ssao_radius = 1.1
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 0.52
+glow_bloom = 0.12
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.33, 0.36, 0.4, 1)
+fog_density = 0.65
+fog_depth_begin = 28.0
+fog_depth_end = 82.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.009
+volumetric_fog_albedo = Color(0.34, 0.37, 0.41, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_streaks"]
+emission_shape = 3
+emission_box_extents = Vector3(5.4, 2.8, 1.5)
+direction = Vector3(0, 0, 1)
+spread = 2.0
+initial_velocity_min = 18.0
+initial_velocity_max = 28.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_streak"]
+material = ExtResource("7_streak")
+size = Vector3(0.022, 0.022, 1.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dock"]
+bg_color = Color(0.06, 0.09, 0.16, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mini_pill"]
+bg_color = Color(0.06, 0.09, 0.16, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_app_velocity"]
+bg_color = Color(0.09, 0.14, 0.25, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_app_commute"]
+bg_color = Color(0.06, 0.3, 0.48, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.8, 1, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_app_espresso"]
+bg_color = Color(0.4, 0.21, 0.06, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.72, 0.28, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_app_metrics"]
+bg_color = Color(0.07, 0.32, 0.24, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.9, 0.55, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_app_chat"]
+bg_color = Color(0.26, 0.16, 0.5, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.55, 1, 0.38)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.937, 0.267, 0.267, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 5.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot"]
+bg_color = Color(1, 1, 1, 0.72)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_round"]
+bg_color = Color(0.95, 0.97, 1, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+bg_color = Color(0.06, 0.09, 0.16, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 10.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_surge_bg"]
+bg_color = Color(0.04, 0.07, 0.13, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_surge_fill"]
+bg_color = Color(0.22, 0.741, 0.973, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover"]
+bg_color = Color(0.05, 0.08, 0.14, 0.84)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.937, 0.267, 0.267, 0.72)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_table_card"]
+bg_color = Color(0.04, 0.065, 0.12, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
+radius = 0.25
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="OfficeRoom" parent="." instance=ExtResource("4_room")]
+
+[node name="TrackManager" type="Node3D" parent="."]
+script = ExtResource("3_track")
+
+[node name="ChairRacer" parent="." instance=ExtResource("2_racer")]
+
+[node name="RacingCamera" type="Node3D" parent="."]
+script = ExtResource("5_cam")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="RacingCamera"]
+collision_mask = 24
+shape = SubResource("SphereShape3D_cam")
+spring_length = 2.8
+
+[node name="Camera3D" type="Camera3D" parent="RacingCamera/SpringArm3D"]
+fov = 68.0
+far = 220.0
+
+[node name="SpeedStreaks" type="GPUParticles3D" parent="RacingCamera/SpringArm3D/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
+emitting = false
+amount = 44
+lifetime = 0.45
+process_material = SubResource("ParticleProcessMaterial_streaks")
+draw_pass_1 = SubResource("BoxMesh_streak")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.615661, -0.295194, 0.730631, 0, 0.927184, 0.374607, -0.788011, -0.229892, 0.570831, 0, 10, 6)
+light_color = Color(0.82, 0.81, 0.8, 1)
+light_energy = 0.95
+shadow_enabled = true
+shadow_blur = 1.8
+directional_shadow_max_distance = 75.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_office")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="UIRoot" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("8_theme")
+
+[node name="BWOverlay" type="ColorRect" parent="HUD/UIRoot"]
+visible = false
+material = ExtResource("9_bw")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftMenu" type="Button" parent="HUD/UIRoot"]
+layout_mode = 1
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 86.0
+offset_bottom = 44.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_mini_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mini_pill")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mini_pill")
+text = "MENU"
+
+[node name="TopLeftBgmBtn" type="Button" parent="HUD/UIRoot"]
+layout_mode = 1
+offset_left = 94.0
+offset_top = 14.0
+offset_right = 174.0
+offset_bottom = 44.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_mini_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mini_pill")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mini_pill")
+text = "BGM: ON"
+
+[node name="TopLeftSfxBtn" type="Button" parent="HUD/UIRoot"]
+layout_mode = 1
+offset_left = 182.0
+offset_top = 14.0
+offset_right = 258.0
+offset_bottom = 44.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_mini_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mini_pill")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mini_pill")
+text = "SFX: ON"
+
+[node name="DeadlinePill" type="PanelContainer" parent="HUD/UIRoot"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 14.0
+offset_right = 140.0
+offset_bottom = 42.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mini_pill")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/UIRoot/DeadlinePill"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StageLabel" type="Label" parent="HUD/UIRoot/DeadlinePill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.84, 0.94, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "STAGE 1"
+
+[node name="Sep" type="Label" parent="HUD/UIRoot/DeadlinePill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.25)
+theme_override_font_sizes/font_size = 11
+text = "•"
+
+[node name="DeadlineLabel" type="Label" parent="HUD/UIRoot/DeadlinePill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.62, 0.043, 1)
+theme_override_font_sizes/font_size = 12
+text = "DEADLINE 30.0s"
+
+[node name="ToastBanner" type="PanelContainer" parent="HUD/UIRoot"]
+visible = false
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -296.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/UIRoot/ToastBanner"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MiniIcon" type="PanelContainer" parent="HUD/UIRoot/ToastBanner/HBox"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_app_chat")
+
+[node name="Glyph" type="Label" parent="HUD/UIRoot/ToastBanner/HBox/MiniIcon"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "#"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextVBox" type="VBoxContainer" parent="HUD/UIRoot/ToastBanner/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="ToastSenderLabel" type="Label" parent="HUD/UIRoot/ToastBanner/HBox/TextVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.84, 0.96, 1)
+theme_override_font_sizes/font_size = 11
+text = "Boss • Teams"
+
+[node name="ToastBodyLabel" type="Label" parent="HUD/UIRoot/ToastBanner/HBox/TextVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Quick 2-hour sync?"
+autowrap_mode = 3
+
+[node name="DockHUD" type="PanelContainer" parent="HUD/UIRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -212.0
+offset_top = -94.0
+offset_right = 212.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dock")
+
+[node name="DockRow" type="HBoxContainer" parent="HUD/UIRoot/DockHUD"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="VelocitySlot" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Wrap" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot"]
+custom_minimum_size = Vector2(96, 58)
+layout_mode = 2
+
+[node name="Tile" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot/Wrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_app_velocity")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot/Wrap/Tile"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="SpeedLine" type="HBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot/Wrap/Tile/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="SpeedNumberLabel" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot/Wrap/Tile/VBox/SpeedLine"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "59"
+
+[node name="UnitLabel" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot/Wrap/Tile/VBox/SpeedLine"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.58, 0.68, 0.8, 1)
+theme_override_font_sizes/font_size = 9
+text = "KM/H"
+
+[node name="SurgeBar" type="ProgressBar" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot/Wrap/Tile/VBox"]
+custom_minimum_size = Vector2(74, 6)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_surge_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_surge_fill")
+max_value = 2.0
+show_percentage = false
+
+[node name="Dot" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/VelocitySlot"]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_dot")
+
+[node name="CommuteSlot" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Wrap" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot"]
+custom_minimum_size = Vector2(60, 58)
+layout_mode = 2
+
+[node name="Tile" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot/Wrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_app_commute")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot/Wrap/Tile"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="PinIcon" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot/Wrap/Tile/VBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PinHead" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot/Wrap/Tile/VBox/PinIcon"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 13.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_round")
+
+[node name="PinStem" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot/Wrap/Tile/VBox/PinIcon"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 10.0
+offset_bottom = 17.0
+color = Color(0.95, 0.97, 1, 0.95)
+
+[node name="DistanceLabel" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot/Wrap/Tile/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "0m"
+horizontal_alignment = 1
+
+[node name="Dot" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/CommuteSlot"]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_dot")
+
+[node name="EspressoSlot" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Wrap" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot"]
+custom_minimum_size = Vector2(60, 58)
+layout_mode = 2
+
+[node name="Tile" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_app_espresso")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/Tile"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CupIcon" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/Tile/VBox"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CupBody" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/Tile/VBox/CupIcon"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 15.0
+offset_bottom = 14.0
+color = Color(0.98, 0.92, 0.82, 0.95)
+
+[node name="CupHandle" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/Tile/VBox/CupIcon"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 6.0
+offset_right = 18.0
+offset_bottom = 11.0
+color = Color(0.98, 0.92, 0.82, 0.9)
+
+[node name="Saucer" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/Tile/VBox/CupIcon"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 15.0
+offset_right = 17.0
+offset_bottom = 17.0
+color = Color(0.98, 0.92, 0.82, 0.85)
+
+[node name="EspressoTag" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/Tile/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.78, 0.9)
+theme_override_font_sizes/font_size = 9
+text = "COFFEE"
+horizontal_alignment = 1
+
+[node name="EspressoBadge" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 15.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="EspressoBadgeLabel" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot/Wrap/EspressoBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dot" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/EspressoSlot"]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_dot")
+
+[node name="MetricsSlot" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Wrap" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot"]
+custom_minimum_size = Vector2(60, 58)
+layout_mode = 2
+
+[node name="Tile" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_app_metrics")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap/Tile"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="ChartIcon" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap/Tile/VBox"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Bar1" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap/Tile/VBox/ChartIcon"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 9.0
+offset_right = 5.0
+offset_bottom = 16.0
+color = Color(0.85, 0.98, 0.9, 0.92)
+
+[node name="Bar2" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap/Tile/VBox/ChartIcon"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 4.0
+offset_right = 11.0
+offset_bottom = 16.0
+color = Color(0.85, 0.98, 0.9, 0.95)
+
+[node name="Bar3" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap/Tile/VBox/ChartIcon"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 16.0
+color = Color(0.55, 1, 0.72, 1)
+
+[node name="ScoreLabel" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot/Wrap/Tile/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.99, 0.97, 1)
+theme_override_font_sizes/font_size = 11
+text = "0"
+horizontal_alignment = 1
+
+[node name="Dot" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/MetricsSlot"]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_dot")
+
+[node name="DockDivider" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow"]
+custom_minimum_size = Vector2(1, 44)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(1, 1, 1, 0.18)
+
+[node name="ChatSlot" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Wrap" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot"]
+custom_minimum_size = Vector2(60, 58)
+layout_mode = 2
+
+[node name="Tile" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_app_chat")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap/Tile"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="BubbleIcon" type="Control" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap/Tile/VBox"]
+custom_minimum_size = Vector2(20, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Bubble" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap/Tile/VBox/BubbleIcon"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 19.0
+offset_bottom = 15.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_icon_round")
+
+[node name="Tail" type="ColorRect" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap/Tile/VBox/BubbleIcon"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 14.0
+offset_right = 8.0
+offset_bottom = 17.0
+color = Color(0.95, 0.97, 1, 0.95)
+
+[node name="ChatTag" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap/Tile/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 1, 0.92)
+theme_override_font_sizes/font_size = 9
+text = "TEAMS"
+horizontal_alignment = 1
+
+[node name="ChatBadge" type="PanelContainer" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 15.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="ChatBadgeLabel" type="Label" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot/Wrap/ChatBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dot" type="Panel" parent="HUD/UIRoot/DockHUD/DockRow/ChatSlot"]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_dot")
+
+[node name="DriftBannerLabel" type="Label" parent="HUD/UIRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 52.0
+offset_right = 240.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.22, 0.741, 0.973, 1)
+theme_override_font_sizes/font_size = 20
+text = "MINI-TURBO READY!"
+horizontal_alignment = 1
+
+[node name="GameOverOverlay" type="Control" parent="HUD/UIRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/UIRoot/GameOverOverlay"]
+custom_minimum_size = Vector2(262, 0)
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 278.0
+offset_bottom = 204.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/GameOverOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="TitleLabel" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.267, 0.267, 1)
+theme_override_font_sizes/font_size = 15
+text = "PERFORMANCE FAILED"
+
+[node name="ReasonLabel" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.62, 0.043, 1)
+theme_override_font_sizes/font_size = 11
+text = "HIGH-SPEED WIPEOUT!"
+
+[node name="StatsTable" type="PanelContainer" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_table_card")
+
+[node name="Grid" type="GridContainer" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="DistKey" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.639, 0.722, 1)
+theme_override_font_sizes/font_size = 11
+text = "DIST"
+
+[node name="DistVal" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0 m"
+horizontal_alignment = 2
+
+[node name="SpeedKey" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.639, 0.722, 1)
+theme_override_font_sizes/font_size = 11
+text = "TOP"
+
+[node name="SpeedVal" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.62, 0.043, 1)
+theme_override_font_sizes/font_size = 12
+text = "0 KM/H"
+horizontal_alignment = 2
+
+[node name="CoffeeKey" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.639, 0.722, 1)
+theme_override_font_sizes/font_size = 11
+text = "COFFEE"
+
+[node name="CoffeeVal" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.133, 0.773, 0.369, 1)
+theme_override_font_sizes/font_size = 12
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestKey" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.639, 0.722, 1)
+theme_override_font_sizes/font_size = 11
+text = "BEST"
+
+[node name="BestVal" type="Label" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/StatsTable/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.741, 0.973, 1)
+theme_override_font_sizes/font_size = 12
+text = "0 PTS"
+horizontal_alignment = 2
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayAgainButton" type="Button" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(92, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "RETRY (R)"
+
+[node name="NextStageButton" type="Button" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(64, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "NEXT"
+
+[node name="MainMenuButton" type="Button" parent="HUD/UIRoot/GameOverOverlay/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(64, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MENU"

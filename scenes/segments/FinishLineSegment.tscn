@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/finish_line_segment.gd" id="1_script"]
+
+[node name="FinishLineSegment" type="Node3D" unique_id=2081656592]
+script = ExtResource("1_script")
+
+[node name="ExitPoint" type="Marker3D" parent="." unique_id=36228881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -54)
+
+[node name="StopTarget" type="Marker3D" parent="." unique_id=679856457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19)

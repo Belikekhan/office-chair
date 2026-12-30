@@ -1,0 +1,22 @@
+# Blender 5.2.0 LTS MTL File: 'Office_Cubicle_Pack.blend'
+# www.blender.org
+
+newmtl Office_Palette
+Ns 78.399986
+Ka 1.000000 1.000000 1.000000
+Ks 0.250000 0.250000 0.250000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd office_palette_classic_beige_90s.png
+
+newmtl Water_Jug_Blue
+Ns 846.400024
+Ka 1.000000 1.000000 1.000000
+Kd 0.140000 0.520000 0.840000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2

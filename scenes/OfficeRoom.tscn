@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/office_room.gd" id="1_room"]
+[ext_resource type="Material" path="res://materials/pbr_floor.tres" id="2_floor"]
+[ext_resource type="Material" path="res://materials/pbr_ceiling.tres" id="3_ceiling"]
+[ext_resource type="Material" path="res://materials/frosted_glass.tres" id="4_glass"]
+[ext_resource type="Material" path="res://materials/exec_chrome.tres" id="5_chrome"]
+[ext_resource type="Material" path="res://materials/pbr_cubicle.tres" id="6_wall"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(240.0, 0.5, 240.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(240.0, 0.4, 240.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+size = Vector3(240.0, 0.4, 240.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+size = Vector3(190.0, 4.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
+size = Vector3(0.25, 4.4, 190.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_ns"]
+size = Vector3(190.0, 0.28, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_ew"]
+size = Vector3(0.35, 0.28, 190.0)
+
+[node name="OfficeRoom" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="FloorBody" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = ExtResource("2_floor")
+
+[node name="CeilingMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_ceiling")
+surface_material_override/0 = ExtResource("3_ceiling")
+
+[node name="PerimeterEnclosure" type="Node3D" parent="."]
+
+[node name="GlassNorth" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -92)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = ExtResource("4_glass")
+
+[node name="GlassSouth" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 92)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = ExtResource("4_glass")
+
+[node name="GlassWest" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 2.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = ExtResource("4_glass")
+
+[node name="GlassEast" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 2.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = ExtResource("4_glass")
+
+[node name="OuterBackingNorth" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -96)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = ExtResource("3_ceiling")
+
+[node name="OuterBackingSouth" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 96)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ns")
+surface_material_override/0 = ExtResource("3_ceiling")
+
+[node name="OuterBackingWest" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 2.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = ExtResource("3_ceiling")
+
+[node name="OuterBackingEast" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 2.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wall_ew")
+surface_material_override/0 = ExtResource("3_ceiling")
+
+[node name="MullionTopN" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -92)
+mesh = SubResource("BoxMesh_frame_ns")
+surface_material_override/0 = ExtResource("5_chrome")
+
+[node name="MullionTopS" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 92)
+mesh = SubResource("BoxMesh_frame_ns")
+surface_material_override/0 = ExtResource("5_chrome")
+
+[node name="MullionTopW" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92, 4.1, 0)
+mesh = SubResource("BoxMesh_frame_ew")
+surface_material_override/0 = ExtResource("5_chrome")
+
+[node name="MullionTopE" type="MeshInstance3D" parent="PerimeterEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 4.1, 0)
+mesh = SubResource("BoxMesh_frame_ew")
+surface_material_override/0 = ExtResource("5_chrome")
+
+[node name="PillarsRoot" type="Node3D" parent="."]
+
+[node name="CeilingLightsMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="CeilingVentsMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="OuterPartitionsMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="OuterSideWallsMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="OuterDesksMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="OuterMonitorsMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="OuterChairsMulti" type="MultiMeshInstance3D" parent="."]
+
+[node name="OuterPlantsMulti" type="MultiMeshInstance3D" parent="."]

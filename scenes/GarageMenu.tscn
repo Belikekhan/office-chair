@@ -1,0 +1,478 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/garage_menu.gd" id="1_garage"]
+[ext_resource type="Script" path="res://scripts/garage_camera.gd" id="2_cam"]
+[ext_resource type="Texture2D" path="res://assets/hdri/office_sky.hdr" id="3_hdri"]
+[ext_resource type="Material" path="res://materials/pbr_floor.tres" id="4_floor"]
+[ext_resource type="Material" path="res://materials/exec_chrome.tres" id="5_chrome"]
+[ext_resource type="Material" path="res://materials/pbr_cubicle.tres" id="6_wall"]
+[ext_resource type="Material" path="res://materials/window_shatter_glass.tres" id="7_glass"]
+[ext_resource type="Material" path="res://materials/fluorescent_light.tres" id="8_light"]
+[ext_resource type="Theme" path="res://assets/ui/corporate_theme.tres" id="9_theme"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_garage"]
+panorama = ExtResource("3_hdri")
+
+[sub_resource type="Sky" id="Sky_garage"]
+sky_material = SubResource("PanoramaSkyMaterial_garage")
+
+[sub_resource type="Environment" id="Environment_garage"]
+background_mode = 2
+sky = SubResource("Sky_garage")
+ambient_light_source = 3
+ambient_light_energy = 0.42
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.94
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.52
+glow_bloom = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(18, 0.2, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backwall"]
+size = Vector3(16, 4.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sideglass"]
+size = Vector3(0.12, 4.2, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+size = Vector3(16, 0.2, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rec_pill"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sidebar"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subcard"]
+bg_color = Color(0.180392, 0.180392, 0.180392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.23, 0.25, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_callbar"]
+bg_color = Color(0.121569, 0.121569, 0.121569, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.08, 0.08, 0.09, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.22, 0.24, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speed_fill"]
+bg_color = Color(0.961, 0.62, 0.043, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slide_fill"]
+bg_color = Color(0.356863, 0.372549, 0.780392, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hand_fill"]
+bg_color = Color(0.133333, 0.772549, 0.368627, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="GarageMenu" type="Node3D"]
+script = ExtResource("1_garage")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_garage")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, -0.326455, 0.417576, 0, 0.788011, 0.615661, -0.529919, -0.52211, 0.668272, 3, 5, 4)
+light_color = Color(0.82, 0.81, 0.8, 1)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="FillLightHead" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -4.5)
+light_color = Color(0.8, 0.86, 0.94, 1)
+light_energy = 1.65
+omni_range = 10.0
+
+[node name="FillLightFoot" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 2.2)
+light_color = Color(0.86, 0.87, 0.89, 1)
+light_energy = 1.55
+omni_range = 10.0
+
+[node name="ActiveSpotlight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 3.4, -2)
+light_color = Color(0.68, 0.74, 1, 1)
+light_energy = 3.2
+spot_range = 6.5
+spot_angle = 36.0
+
+[node name="ConferenceRoom" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="ConferenceRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.5)
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = ExtResource("4_floor")
+
+[node name="Ceiling" type="MeshInstance3D" parent="ConferenceRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, -0.5)
+mesh = SubResource("BoxMesh_ceiling")
+surface_material_override/0 = ExtResource("6_wall")
+
+[node name="BackWall" type="MeshInstance3D" parent="ConferenceRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -7.4)
+mesh = SubResource("BoxMesh_backwall")
+surface_material_override/0 = ExtResource("6_wall")
+
+[node name="FrontWall" type="MeshInstance3D" parent="ConferenceRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 6.4)
+mesh = SubResource("BoxMesh_backwall")
+surface_material_override/0 = ExtResource("6_wall")
+
+[node name="GlassWallLeft" type="MeshInstance3D" parent="ConferenceRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 2.1, -0.5)
+mesh = SubResource("BoxMesh_sideglass")
+surface_material_override/0 = ExtResource("7_glass")
+
+[node name="GlassWallRight" type="MeshInstance3D" parent="ConferenceRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 2.1, -0.5)
+mesh = SubResource("BoxMesh_sideglass")
+surface_material_override/0 = ExtResource("7_glass")
+
+[node name="ConferenceTable" type="Node3D" parent="ConferenceRoom"]
+
+[node name="SeatsRoot" type="Node3D" parent="."]
+
+[node name="CameraTargets" type="Node3D" parent="."]
+
+[node name="CamPoint_boss" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.54, -2.25)
+
+[node name="Look_boss" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.84, -5.08)
+
+[node name="CamPoint_hardworking_employee" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.5, -0.35)
+
+[node name="Look_hardworking_employee" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.8, -2.45)
+
+[node name="CamPoint_manager" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.5, 3.45)
+
+[node name="Look_manager" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.8, 1.35)
+
+[node name="CamPoint_hr" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.5, -0.35)
+
+[node name="Look_hr" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.8, -1.4)
+
+[node name="CamPoint_chill_guy" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.5, 3.45)
+
+[node name="Look_chill_guy" type="Marker3D" parent="CameraTargets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.8, 2.4)
+
+[node name="GarageCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.5, -0.35)
+fov = 50.0
+script = ExtResource("2_cam")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="UIRoot" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_theme")
+
+[node name="TopLeftRecPill" type="PanelContainer" parent="HUD/UIRoot"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 250.0
+offset_bottom = 52.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rec_pill")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/UIRoot/TopLeftRecPill"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RecDot" type="Label" parent="HUD/UIRoot/TopLeftRecPill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937255, 0.266667, 0.266667, 1)
+theme_override_font_sizes/font_size = 13
+text = "● REC"
+
+[node name="TimerLabel" type="Label" parent="HUD/UIRoot/TopLeftRecPill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "00:00"
+
+[node name="SepLabel" type="Label" parent="HUD/UIRoot/TopLeftRecPill/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.55, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "|  Team Roster"
+
+[node name="RightSidebar" type="PanelContainer" parent="HUD/UIRoot"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -306.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -96.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sidebar")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EmployeeCard" type="PanelContainer" parent="HUD/UIRoot/RightSidebar/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subcard")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/EmployeeCard"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CharNameLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/EmployeeCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "HARDWORKING EMPLOYEE"
+
+[node name="CharDescLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/EmployeeCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.84, 1)
+theme_override_font_sizes/font_size = 12
+text = "\"Hasn't seen sunlight since Q2.\""
+autowrap_mode = 3
+
+[node name="ChairSelectorCard" type="PanelContainer" parent="HUD/UIRoot/RightSidebar/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_subcard")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="HeaderLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_font_sizes/font_size = 11
+text = "CHAIR"
+
+[node name="ChairList" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ChairDescLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.76, 0.82, 1)
+theme_override_font_sizes/font_size = 11
+text = "\"Standard issue corporate swivel.\""
+autowrap_mode = 3
+
+[node name="Sep" type="HSeparator" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+
+[node name="SpeedRow" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SpeedRow"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SpeedRow/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "TOP SPEED"
+
+[node name="SpeedValLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SpeedRow/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.62, 0.043, 1)
+theme_override_font_sizes/font_size = 11
+text = "100%"
+
+[node name="SpeedBar" type="ProgressBar" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SpeedRow"]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_speed_fill")
+min_value = 40.0
+max_value = 140.0
+value = 100.0
+show_percentage = false
+
+[node name="SlideRow" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SlideRow"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SlideRow/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "DRIFT SLIDE"
+
+[node name="SlideValLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SlideRow/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.96, 1)
+theme_override_font_sizes/font_size = 11
+text = "100%"
+
+[node name="SlideBar" type="ProgressBar" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/SlideRow"]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_slide_fill")
+min_value = 40.0
+max_value = 140.0
+value = 100.0
+show_percentage = false
+
+[node name="HandlingRow" type="VBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Header" type="HBoxContainer" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/HandlingRow"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/HandlingRow/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "HANDLING"
+
+[node name="HandlingValLabel" type="Label" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/HandlingRow/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.133333, 0.772549, 0.368627, 1)
+theme_override_font_sizes/font_size = 11
+text = "100%"
+
+[node name="HandlingBar" type="ProgressBar" parent="HUD/UIRoot/RightSidebar/VBox/ChairSelectorCard/VBox/HandlingRow"]
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hand_fill")
+min_value = 40.0
+max_value = 140.0
+value = 100.0
+show_percentage = false
+
+[node name="BottomCallBar" type="PanelContainer" parent="HUD/UIRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -72.0
+offset_right = 520.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_callbar")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/UIRoot/BottomCallBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AttendeeRow" type="HBoxContainer" parent="HUD/UIRoot/BottomCallBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Divider" type="VSeparator" parent="HUD/UIRoot/BottomCallBar/HBox"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="HUD/UIRoot/BottomCallBar/HBox"]
+custom_minimum_size = Vector2(142, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "← BACK TO CHAT"
+
+[node name="RaceNowButton" type="Button" parent="HUD/UIRoot/BottomCallBar/HBox"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "▶ START RACE"

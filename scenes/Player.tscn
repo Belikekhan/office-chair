@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://assets/models/task-chair-ccd944.glb" id="2_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/seated-office-worker-854671.glb" id="3_worker"]
+[ext_resource type="Material" path="res://materials/spark_particle.tres" id="4_spark"]
+[ext_resource type="Material" path="res://materials/paper_sheet.tres" id="5_paper"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hitbox"]
+size = Vector3(0.75, 1.8, 0.75)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+direction = Vector3(0, 0.35, 1)
+spread = 32.0
+initial_velocity_min = 2.2
+initial_velocity_max = 5.2
+gravity = Vector3(0, -5, 0)
+scale_min = 0.65
+scale_max = 1.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = ExtResource("4_spark")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_papers"]
+emission_shape = 1
+emission_sphere_radius = 0.45
+direction = Vector3(0, 1, 0.2)
+spread = 75.0
+initial_velocity_min = 2.8
+initial_velocity_max = 6.2
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+gravity = Vector3(0, -3.5, 0)
+scale_min = 0.85
+scale_max = 1.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_paper"]
+material = ExtResource("5_paper")
+size = Vector2(0.2, 0.26)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 8
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_hitbox")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="TaskChair" parent="VisualRoot" instance=ExtResource("2_chair")]
+transform = Transform3D(-1.15, 0, 0, 0, 1.15, 0, 0, 0, -1.15, 0, 0, 0)
+
+[node name="ReclinePivot" type="Node3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.06)
+
+[node name="SeatedWorker" parent="VisualRoot/ReclinePivot" instance=ExtResource("3_worker")]
+transform = Transform3D(-0.95, 0, 0, 0, 0.95, 0, 0, 0, -0.95, 0, -0.48, -0.06)
+
+[node name="WheelParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.35)
+amount = 32
+lifetime = 0.38
+process_material = SubResource("ParticleProcessMaterial_sparks")
+draw_pass_1 = SubResource("QuadMesh_spark")
+
+[node name="CrashPaperParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+emitting = false
+amount = 36
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.92
+process_material = SubResource("ParticleProcessMaterial_papers")
+draw_pass_1 = SubResource("QuadMesh_paper")
